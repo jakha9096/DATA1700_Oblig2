@@ -1,0 +1,25 @@
+function renderObject(person) {
+  const output = document.getElementById("output");
+  output.innerHTML = "";
+
+  function createList(obj) {
+    const ul = document.createElement("ul");
+
+    for (let key in obj) {
+      const li = document.createElement("li");
+
+      if (typeof obj[key] === "object" && obj[key] !== null) {
+        li.textContent = key + ":";
+        li.appendChild(createList(obj[key]));
+      } else {
+        li.textContent = key + ": " + obj[key];
+      }
+
+      ul.appendChild(li);
+    }
+
+    return ul;
+  }
+
+  output.appendChild(createList(person));
+}
